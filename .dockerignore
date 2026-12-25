@@ -6,6 +6,7 @@
 !packages/**
 !services/**
 !infrastructure/database/**
+!infrastructure/render/**
 !scripts/development/**
 **/node_modules
 **/dist

@@ -1,0 +1,50 @@
+# Render Blueprint. Setup steps: docs/RENDER.md
+services:
+  - type: web
+    name: ezcart
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./infrastructure/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ezcart-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: ezcart-cache
+          property: connectionString
+      # From CloudAMQP or another RabbitMQ host. Render asks for it.
+      - key: RABBITMQ_URL
+        sync: false
+      - key: PSEUDONYM_SECRET
+        generateValue: true
+      - key: DB_POOL_MAX
+        value: '8'
+      - key: DEV_PANEL_ENABLED
+        value: 'false'
+      # Fills an empty database with demo stores and accounts. Set to 'false' for a real shop.
+      - key: SEED_DEMO_DATA
+        value: 'true'
+      - key: DEMO_PASSWORD
+        generateValue: true
+
+  - type: keyvalue
+    name: ezcart-cache
+    plan: free
+    region: singapore
+    maxmemoryPolicy: volatile-lru
+    ipAllowList: []
+
+databases:
+  - name: ezcart-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: '17'
+    ipAllowList: []

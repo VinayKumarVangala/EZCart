@@ -10,7 +10,11 @@ import { createContainer } from './container.js';
 
 const password = process.env['DEMO_PASSWORD'];
 if (!password) throw new Error('DEMO_PASSWORD is not set. Run "npm run setup".');
-if (process.env['NODE_ENV'] === 'production') throw new Error('Refusing to seed demo accounts in production.');
+if (process.env['NODE_ENV'] === 'production') {
+  // One password opens every demo account, including the administrator, so production must ask for it.
+  if (process.env['SEED_DEMO_DATA'] !== 'true') throw new Error('Refusing to seed demo accounts in production unless SEED_DEMO_DATA=true.');
+  if (password.length < 20) throw new Error('DEMO_PASSWORD must have at least 20 characters in production.');
+}
 
 const c = createContainer('worker');
 const r = mulberry32(42);

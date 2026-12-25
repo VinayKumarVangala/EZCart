@@ -1,0 +1,44 @@
+# Entry point inside the single container. Render terminates HTTPS in front of it.
+{
+	admin off
+	persist_config off
+	auto_https off
+	servers {
+		# Requests arrive from Render's proxies, so the visitor is named by Cloudflare's header, which
+		# Cloudflare overwrites. X-Forwarded-For is not used: a client can add its own entries to it.
+		trusted_proxies static private_ranges
+		client_ip_headers CF-Connecting-IP
+		timeouts {
+			read_header 10s
+			read_body 15s
+		}
+	}
+}
+
+:{$PORT} {
+	request_body {
+		max_size 300KB
+	}
+	# Liveness only: a database outage should show an error, not restart the service in a loop.
+	handle /healthz {
+		rewrite * /health/live
+		reverse_proxy 127.0.0.1:4000
+	}
+	handle_path /api/* {
+		rewrite * /v1{uri}
+		reverse_proxy 127.0.0.1:4000 {
+			header_up X-Forwarded-For {client_ip}
+			lb_try_duration 5s
+			transport http {
+				dial_timeout 500ms
+				response_header_timeout 15s
+			}
+		}
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3000 {
+			lb_try_duration 5s
+		}
+	}
+	header -Server
+}

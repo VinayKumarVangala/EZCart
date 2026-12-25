@@ -5,7 +5,8 @@ const Env = z.object({
   DATABASE_URL: z.string().min(1),
   REDIS_URL: z.string().min(1),
   RABBITMQ_URL: z.string().min(1),
-  SEARCHSMART_URL: z.url(),
+  /** Empty turns SearchSmart off; search then uses the database only. */
+  SEARCHSMART_URL: z.union([z.literal(''), z.url()]).default(''),
   PSEUDONYM_SECRET: z.string().min(16),
   API_PORT: z.coerce.number().int().default(4000),
   METRICS_PORT: z.coerce.number().int().default(9464),
