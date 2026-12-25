@@ -1,0 +1,45 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../../packages/shared"
+    },
+    {
+      "path": "../../packages/contracts"
+    },
+    {
+      "path": "../../packages/api-rate-manager"
+    },
+    {
+      "path": "../../packages/cache-policy-analyzer"
+    },
+    {
+      "path": "../../packages/search-smart-adapter"
+    },
+    {
+      "path": "../../services/identity-service"
+    },
+    {
+      "path": "../../services/catalogue-service"
+    },
+    {
+      "path": "../../services/order-service"
+    },
+    {
+      "path": "../../services/delivery-service"
+    },
+    {
+      "path": "../../services/promotion-service"
+    },
+    {
+      "path": "../../services/search-integration-service"
+    }
+  ]
+}
