@@ -46,6 +46,6 @@ TypeScript throughout: Next.js, NestJS, PostgreSQL with PostGIS, Redis and Rabbi
 
 ## Documents
 
-[Architecture](docs/ARCHITECTURE.md) · [Requirements](docs/PRD.md) · [Status](docs/STATUS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Security](docs/SECURITY.md) · [Deployment](docs/DEPLOYMENT.md) · [Decisions](docs/DECISIONS.md) · [Repository map](docs/REPO_MAP.md)
+[Architecture](docs/ARCHITECTURE.md) · [Requirements](docs/PRD.md) · [Status](docs/STATUS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Security](docs/SECURITY.md) · [Deployment](docs/DEPLOYMENT.md) · [Deploying on Render](docs/RENDER.md) · [Decisions](docs/DECISIONS.md) · [Repository map](docs/REPO_MAP.md)
 
 Contributors start with [AGENTS.md](AGENTS.md).

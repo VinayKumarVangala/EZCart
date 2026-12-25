@@ -1,12 +1,14 @@
 # Deployment
 
+This page covers Docker Compose on your own host. For Render, see [RENDER.md](RENDER.md).
+
 ## Environments
 
 | | Development | Staging and production |
 |---|---|---|
 | Apps | on the host, `npm run start:*` | containers, `--profile app` |
 | Entry point | Next.js on 3000, which proxies `/api` | Caddy (`edge`) |
-| `NODE_ENV` | development | production, which refuses to seed demo accounts |
+| `NODE_ENV` | development | production, which refuses to seed demo accounts unless `SEED_DEMO_DATA=true` |
 | DEV panel | on | set `DEV_PANEL_ENABLED=false` |
 | Secrets | generated `.env` | host secret store |
 

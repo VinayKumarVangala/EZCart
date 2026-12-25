@@ -11,11 +11,12 @@ packages/
   contracts/              request schemas and event definitions
   shared/                 configuration, database, messaging, logging, metrics, resilience
 infrastructure/
+  render/           single-container image for Render, with render.yaml in the root
   database/         migrations and seed data
   docker/           API and web images, edge configuration
   monitoring/       Prometheus and Grafana
 benchmarks/results/ saved measurements
-tests/              integration suites and the API load test
+tests/              integration suites, the API load test and the Render smoke test
 scripts/            setup, backup, SearchSmart export, benchmarks
 docs/               start with ARCHITECTURE.md
 ```

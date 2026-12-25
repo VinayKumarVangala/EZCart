@@ -6,6 +6,7 @@
 |---|---|---|
 | Running the web image with the latest header and DEV panel changes | it builds in CI, but the development machine's disk is too full to build and run it there; the same code was checked outside a container | `docker compose --profile app up -d --build --wait` |
 | Prometheus, Grafana, Jaeger | images not pulled; they need about 1 GB more disk than the development machine had free | `docker compose --profile observability up -d` |
+| The live Render service | not deployed yet; the image is tested and `render.yaml` matches Render's schema | follow [RENDER.md](RENDER.md), then check that two networks get separate rate limits |
 
 ## Product
 
