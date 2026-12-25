@@ -1,0 +1,10 @@
+global: { scrape_interval: 10s, scrape_timeout: 5s }
+rule_files: []
+scrape_configs:
+  - job_name: ezcart
+    static_configs:
+      - { targets: ['host.docker.internal:9464'], labels: { process: api, runs_on: host } }
+      - { targets: ['host.docker.internal:9465'], labels: { process: worker, runs_on: host } }
+  - job_name: ezcart-containers
+    dns_sd_configs:
+      - { names: [api, worker], type: A, port: 9464, refresh_interval: 10s }
