@@ -1,6 +1,6 @@
 # Status
 
-Updated 25 December 2026. The work is on the `staging` branch and has not been pushed or merged.
+Updated 25 December 2026. The work is on the `staging` branch and has been pushed to GitHub. It has not been merged, and there is no `main` branch yet.
 
 `IMPLEMENTED`: written. `TESTED`: automated tests pass. `REVIEWED`: checked by someone other than its author. `COMPLETED`: tested, reviewed, documented and integrated. Nothing is `REVIEWED` or `COMPLETED`, because no one else has reviewed it.
 
@@ -11,10 +11,11 @@ Updated 25 December 2026. The work is on the `staging` branch and has not been p
 | SearchSmart adapter | TESTED | stub and live contract tests |
 | Services, gateway, worker | TESTED | integration suites |
 | Web application | IMPLEMENTED | full order flow, admin and DEV panel checked by hand on desktop; home page, header and DEV panel at phone width |
-| Containers and edge | TESTED | two replicas, forged address, replica loss, database outage; API image is current, web image predates the last interface changes |
+| Containers and edge | TESTED | two replicas, forged address, replica loss, database outage; the latest web image builds in CI but has not been run |
 | Tracing into the worker | TESTED | tracing suite |
 | Backups | TESTED | dump restored into a scratch database, row counts equal |
-| Monitoring stack, CI | IMPLEMENTED | not run |
+| CI | TESTED | static checks, integration tests and both image builds passed on `staging`; the live SearchSmart test is skipped there |
+| Monitoring stack | IMPLEMENTED | not run |
 | Documentation | IMPLEMENTED | |
 
 ## Last results
