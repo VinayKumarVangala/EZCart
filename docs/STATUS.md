@@ -1,6 +1,6 @@
 # Status
 
-Updated 25 December 2026. Nothing has been committed yet.
+Updated 25 December 2026. The work is on the `staging` branch and has not been pushed or merged.
 
 `IMPLEMENTED`: written. `TESTED`: automated tests pass. `REVIEWED`: checked by someone other than its author. `COMPLETED`: tested, reviewed, documented and integrated. Nothing is `REVIEWED` or `COMPLETED`, because no one else has reviewed it.
 
