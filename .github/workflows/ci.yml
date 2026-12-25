@@ -1,0 +1,51 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main, staging]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run build
+      - run: npm run lint
+      - run: npm run test:unit
+      - run: npm run typecheck:web
+      - run: npm audit --omit=dev --audit-level=high
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run setup
+      # SearchSmart lives in its own repository, so its live contract test is skipped here.
+      - run: docker compose up -d --wait postgres redis rabbitmq
+      - run: npm run test:integration
+        env: { SKIP_LIVE_SEARCHSMART: '1' }
+      - if: failure()
+        run: docker compose logs --tail 200
+
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -f infrastructure/docker/api.Dockerfile -t ezcart/api:${{ github.sha }} .
+      - run: docker build -f infrastructure/docker/web.Dockerfile -t ezcart/web:${{ github.sha }} .
