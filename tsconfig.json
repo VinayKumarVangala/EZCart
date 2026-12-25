@@ -1,0 +1,50 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/ad-pack"
+    },
+    {
+      "path": "packages/api-rate-manager"
+    },
+    {
+      "path": "packages/cache-policy-analyzer"
+    },
+    {
+      "path": "packages/contracts"
+    },
+    {
+      "path": "packages/dup-check"
+    },
+    {
+      "path": "packages/nearest-place-finder"
+    },
+    {
+      "path": "packages/search-smart-adapter"
+    },
+    {
+      "path": "packages/shared"
+    },
+    {
+      "path": "services/catalogue-service"
+    },
+    {
+      "path": "services/delivery-service"
+    },
+    {
+      "path": "services/identity-service"
+    },
+    {
+      "path": "services/order-service"
+    },
+    {
+      "path": "services/promotion-service"
+    },
+    {
+      "path": "services/search-integration-service"
+    },
+    {
+      "path": "apps/api-gateway"
+    }
+  ]
+}

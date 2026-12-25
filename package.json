@@ -1,0 +1,49 @@
+{
+  "name": "ezcart",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "setup": "node scripts/development/setup-env.mjs",
+    "infra:up": "docker compose up -d --build --wait",
+    "infra:down": "docker compose down",
+    "build": "tsc -b",
+    "build:web": "npm run build -w @ezcart/web",
+    "typecheck:web": "npm run typecheck -w @ezcart/web",
+    "migrate": "node --env-file=.env apps/api-gateway/dist/migrate.js",
+    "seed": "node --env-file=.env apps/api-gateway/dist/seed.js",
+    "start:api": "node --env-file=.env apps/api-gateway/dist/main.js",
+    "start:worker": "node --env-file=.env apps/api-gateway/dist/worker.js",
+    "dev:web": "npm run dev -w @ezcart/web",
+    "test:unit": "node --test \"packages/*/dist/**/*.test.js\" \"services/*/dist/**/*.test.js\" \"apps/api-gateway/dist/**/*.test.js\"",
+    "test:integration": "node --env-file=.env --test \"tests/integration/*.test.mjs\"",
+    "bench": "node scripts/benchmarking/run-all.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "backup": "node scripts/development/backup.mjs",
+    "backup:verify": "node scripts/development/backup.mjs --verify"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@ezcart/shared": "0.1.0",
+    "@types/amqplib": "^0.10.8",
+    "@types/compression": "^1.8.1",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

@@ -1,0 +1,15 @@
+**
+!package.json
+!package-lock.json
+!tsconfig*.json
+!apps/**
+!packages/**
+!services/**
+!infrastructure/database/**
+!scripts/development/**
+**/node_modules
+**/dist
+**/.next
+**/*.tsbuildinfo
+**/.env*
+backups
