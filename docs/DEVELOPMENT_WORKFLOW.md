@@ -1,6 +1,6 @@
 # Development workflow
 
-`main` is released, `staging` integrates, and `feature/*` branches start from `staging` and return to it by pull request. Only the release owner promotes `staging` to `main`.
+`main` is the only long-lived branch and stays deployable. Start each change from the latest `main` on a short-lived `feat/`, `fix/`, `chore/` or `refactor/` branch, return it by pull request, then delete the branch. Staging and production are deployment targets built from `main` or a `vX.Y.Z` tag, not branches. The full rules are in [AGENTS.md](../AGENTS.md#163-branch-strategy).
 
 ## Daily commands
 

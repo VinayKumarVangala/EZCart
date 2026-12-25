@@ -1,6 +1,6 @@
 # Status
 
-Updated 25 December 2026. The work is on the `staging` branch and has been pushed to GitHub. It has not been merged, and there is no `main` branch yet.
+Updated 25 December 2026. `main` is the only long-lived branch.
 
 `IMPLEMENTED`: written. `TESTED`: automated tests pass. `REVIEWED`: checked by someone other than its author. `COMPLETED`: tested, reviewed, documented and integrated. Nothing is `REVIEWED` or `COMPLETED`, because no one else has reviewed it.
 
@@ -14,7 +14,7 @@ Updated 25 December 2026. The work is on the `staging` branch and has been pushe
 | Containers and edge | TESTED | two replicas, forged address, replica loss, database outage; the latest web image builds in CI but has not been run |
 | Tracing into the worker | TESTED | tracing suite |
 | Backups | TESTED | dump restored into a scratch database, row counts equal |
-| CI | TESTED | static checks, integration tests and both image builds passed on `staging`; the live SearchSmart test is skipped there |
+| CI | TESTED | static checks, integration tests and both image builds passed on GitHub; the live SearchSmart test is skipped there |
 | Monitoring stack | IMPLEMENTED | not run |
 | Documentation | IMPLEMENTED | |
 
@@ -30,4 +30,4 @@ Updated 25 December 2026. The work is on the `staging` branch and has been pushe
 
 ## Next
 
-Finish the list in [KNOWN_ISSUES.md](KNOWN_ISSUES.md#not-yet-verified), then review and merge through `staging`.
+Finish the list in [KNOWN_ISSUES.md](KNOWN_ISSUES.md#not-yet-verified), and have someone else review the work.

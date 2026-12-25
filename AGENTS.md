@@ -956,33 +956,29 @@ Avoid assigning multiple agents to modify the same files without explicit coordi
 
 ## 16.3 Branch Strategy
 
-Required branch hierarchy:
+These rules are mandatory for everyone who works in this repository.
 
 ```text
 main
-  └── staging
-        ├── feature/api-rate-manager
-        ├── feature/cache-policy-analyzer
-        ├── feature/ad-pack
-        ├── feature/searchsmart-integration
-        ├── feature/dup-check
-        ├── feature/nearest-place-finder
-        ├── feature/frontend
-        └── feature/infrastructure
+  ├── feat/<short-name>
+  ├── fix/<short-name>
+  ├── chore/<short-name>
+  └── refactor/<short-name>
 ```
 
-Rules:
+1. **Trunk-based development only.** `main` is the only long-lived branch. It must always be clean, tested, and deployable. Never rename it, and never create permanent environment branches such as `stage`, `staging`, `dev`, or `develop`.
+2. **Branch for all new work.** Before starting a feature, fix, or refactor, branch from the latest `main` as `feat/<short-name>`, `fix/<short-name>`, `chore/<short-name>`, or `refactor/<short-name>`.
+3. **Never commit directly to `main`.** Work on a short-lived branch, pass the tests and linters, and merge through a pull request. A clean fast-forward or squash merge is acceptable when working solo. Delete the branch after merging.
+4. **Environments are not branches.** `staging` and `production` are deployment targets, driven by CI/CD builds or Git tags (`vX.Y.Z`) from `main`.
+5. **Commit hygiene.** Use Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`) with atomic, logical commits. Never include AI co-author trailers in commit messages.
+6. **Confirm destructive remote changes.** Ask the repository owner before any force-push or remote branch deletion, and show the exact commands first.
 
-1. `main` is the stable release branch.
-2. `staging` is the integration branch.
-3. Feature branches originate from `staging`.
-4. Agents must work in meaningful, scoped feature branches.
-5. Agents submit pull requests into `staging`.
-6. The coordinator reviews and tests contributions before merging.
-7. Only the coordinator or authorized release owner promotes `staging` into `main`.
-8. Agents must not independently merge into `main`.
-9. Avoid unrelated changes in feature branches.
-10. Resolve conflicts through the coordinator rather than overwriting another agent's work.
+When several agents work in parallel:
+
+- Keep each branch to one scope, without unrelated changes.
+- The coordinator reviews and tests contributions before merging.
+- Agents must not merge into `main` without the coordinator's or repository owner's approval.
+- Resolve conflicts through the coordinator rather than overwriting another agent's work.
 
 ## 16.4 Coordinator Review
 
@@ -1020,14 +1016,14 @@ Example:
 
 | Task | Owner | Branch | Status | Validation |
 |---|---|---|---|---|
-| Repository reconnaissance | Coordinator | staging | NOT STARTED | Architecture review |
-| SearchSmart inspection | Coordinator / assigned agent | staging | NOT STARTED | Integration review |
-| Frontend skeleton | Frontend agent | feature/frontend | NOT STARTED | Build and UI checks |
-| ApiRateManager | Assigned agent | feature/api-rate-manager | NOT STARTED | Unit tests and benchmarks |
-| CachePolicyAnalyzer | Assigned agent | feature/cache-policy-analyzer | NOT STARTED | Unit tests and benchmarks |
-| AdPack | Assigned agent | feature/ad-pack | NOT STARTED | Correctness and benchmarks |
-| DupCheck | Assigned agent | feature/dup-check | NOT STARTED | Correctness and benchmarks |
-| NearestPlaceFinder | Assigned agent | feature/nearest-place-finder | NOT STARTED | Spatial correctness tests |
+| Repository reconnaissance | Coordinator | main | NOT STARTED | Architecture review |
+| SearchSmart inspection | Coordinator / assigned agent | main | NOT STARTED | Integration review |
+| Frontend skeleton | Frontend agent | feat/frontend | NOT STARTED | Build and UI checks |
+| ApiRateManager | Assigned agent | feat/api-rate-manager | NOT STARTED | Unit tests and benchmarks |
+| CachePolicyAnalyzer | Assigned agent | feat/cache-policy-analyzer | NOT STARTED | Unit tests and benchmarks |
+| AdPack | Assigned agent | feat/ad-pack | NOT STARTED | Correctness and benchmarks |
+| DupCheck | Assigned agent | feat/dup-check | NOT STARTED | Correctness and benchmarks |
+| NearestPlaceFinder | Assigned agent | feat/nearest-place-finder | NOT STARTED | Spatial correctness tests |
 
 A task is not complete merely because code has been written.
 
@@ -1325,7 +1321,7 @@ Before submitting work:
 4. Report modified files.
 5. Report benchmark results and their conditions.
 6. Identify unresolved issues.
-7. Submit a pull request into `staging`.
+7. Submit a pull request into `main`.
 
 The coordinator is responsible for maintaining consistency between source code, component documentation, the central architecture, optimization mapping, and project status.
 
