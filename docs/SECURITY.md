@@ -6,7 +6,7 @@
 | Stolen session table | 256-bit random tokens, stored as SHA-256 | security suite |
 | Password guessing | 10 sign-in attempts a minute per address; identical answers and work for unknown emails | security suite |
 | Hashing used for denial of service | 4 hashes at a time, 60 queued, then 503 | unit test |
-| Forged client address | The edge replaces `X-Forwarded-For`; the API trusts a fixed number of hops | security suite, edge check |
+| Forged client address | The edge replaces `X-Forwarded-For`, on Render with Cloudflare's visitor address; the API trusts a fixed number of hops | security suite, edge check, Render CI job |
 | CSRF | SameSite=Lax, a custom header, and an `Origin` check | security suite |
 | Privilege escalation | One global guard; role on the route; the store is read from the session, never the request | role matrix test |
 | Reading others' records | Ownership is part of every query; mismatches return 404 | security suite |
@@ -37,6 +37,7 @@ Sensitive actions (reviews, allocations, order decisions, registrations, failed 
 
 ## Known gaps
 
+- With `SEED_DEMO_DATA=true`, one password opens every demo account, including the administrator. It must have at least 20 characters in production.
 - The CSP allows inline scripts, because Next.js prerenders its bootstrap inline.
 - No email verification, password reset, second factor or per-account lockout.
 - All services share one database role. Separate roles per schema would enforce the boundaries that are now convention.
