@@ -6,7 +6,7 @@
  * only as ranking hints. The catalogue decides whether a product matches a query.
  */
 import { createHmac } from 'node:crypto';
-import { CircuitBreaker, diagnostics, logger, metrics } from '@ezcart/shared';
+import { AppError, CircuitBreaker, diagnostics, logger, metrics } from '@ezcart/shared';
 import { z } from 'zod';
 
 const Candidate = z.object({
@@ -40,6 +40,7 @@ export interface SearchHints {
 }
 
 export interface AdapterOptions {
+  /** Empty when SearchSmart is not deployed: every call then takes the fallback without trying. */
   baseUrl: string;
   secret: string;
   /** Dataset the EZ Cart catalogue was seeded from. Product ids are ignored if SearchSmart differs. */
@@ -59,6 +60,7 @@ export class SearchSmartAdapter {
 
   /** Never throws. Returns null when SearchSmart is unavailable, and callers use the database path. */
   async search(query: string, userId: string | null, sessionId?: string): Promise<SearchHints | null> {
+    if (!this.o.baseUrl) return null;
     const started = performance.now();
     try {
       const params = new URLSearchParams({ q: query, limit: '20', userId: this.pseudonym(userId) });
@@ -94,6 +96,7 @@ export class SearchSmartAdapter {
 
   /** Feeds a chosen product back for personalisation. Best effort. */
   async recordSelection(userId: string, productRef: number): Promise<void> {
+    if (!this.o.baseUrl) return;
     await this.breaker
       .run(() => this.json('/api/v1/search/selection', { userId: this.pseudonym(userId), productId: productRef }))
       .catch(() => metrics.fallback.inc({ component: 'searchsmart' }));
@@ -101,6 +104,7 @@ export class SearchSmartAdapter {
 
   /** Runs both SearchSmart engines on one query, for the DEV panel. */
   async compare(query: string) {
+    if (!this.o.baseUrl) throw new AppError(503, 'unavailable', 'SearchSmart is not configured');
     const r = Comparison.parse(await this.breaker.run(() => this.json(`/api/v1/search/compare?limit=10&q=${encodeURIComponent(query)}`)));
     return { linear: r.linear.metrics, smart: r.smart.metrics };
   }

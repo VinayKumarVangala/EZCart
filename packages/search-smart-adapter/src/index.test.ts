@@ -53,3 +53,13 @@ test('returns null on bad responses and opens the circuit', async () => {
   assert.equal(a.breaker.state, 'open');
   assert.equal(urls.filter((u) => u.includes('/search/smart')).length, 5);
 });
+
+test('without an address it is switched off and never calls out', async () => {
+  let calls = 0;
+  const off = new SearchSmartAdapter({ baseUrl: '', secret: 'x'.repeat(16), dataset, fetch: async () => (calls++, new Response()) });
+  assert.equal(await off.search('sam', null), null);
+  await off.recordSelection('user', 1);
+  await assert.rejects(off.compare('sam'), /not configured/);
+  assert.equal(calls, 0);
+  assert.equal(off.breaker.state, 'closed');
+});
