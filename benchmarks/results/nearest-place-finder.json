@@ -1,0 +1,137 @@
+{
+ "name": "nearest-place-finder",
+ "environment": {
+  "node": "v24.16.0",
+  "v8": "13.6.233.17-node.49",
+  "os": "Windows_NT 10.0.26300",
+  "cpu": "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics",
+  "logicalCpus": 12,
+  "memoryGb": 15.3,
+  "date": "2026-12-25T15:07:20.969Z"
+ },
+ "sections": [
+  {
+   "title": "k = 10, results verified identical",
+   "rows": [
+    {
+     "distribution": "uniform city",
+     "places": 25,
+     "grid µs p50": 4.2,
+     "grid µs p99": 13.5,
+     "scan µs p50": 3,
+     "speedup": "0.7x",
+     "distance checks": 20,
+     "index MB": 0.02
+    },
+    {
+     "distribution": "uniform city",
+     "places": 1000,
+     "grid µs p50": 6.8,
+     "grid µs p99": 27.3,
+     "scan µs p50": 90.4,
+     "speedup": "13.3x",
+     "distance checks": 36,
+     "index MB": 0.08
+    },
+    {
+     "distribution": "uniform city",
+     "places": 10000,
+     "grid µs p50": 14.4,
+     "grid µs p99": 52.7,
+     "scan µs p50": 619.7,
+     "speedup": "43x",
+     "distance checks": 41,
+     "index MB": 1.45
+    },
+    {
+     "distribution": "uniform city",
+     "places": 100000,
+     "grid µs p50": 22.5,
+     "grid µs p99": 57.9,
+     "scan µs p50": 7134.2,
+     "speedup": "317.1x",
+     "distance checks": 39,
+     "index MB": 13.8
+    },
+    {
+     "distribution": "clustered",
+     "places": 25,
+     "grid µs p50": 6,
+     "grid µs p99": 30.3,
+     "scan µs p50": 4.2,
+     "speedup": "0.7x",
+     "distance checks": 18,
+     "index MB": 0
+    },
+    {
+     "distribution": "clustered",
+     "places": 1000,
+     "grid µs p50": 20.2,
+     "grid µs p99": 63.3,
+     "scan µs p50": 65.6,
+     "speedup": "3.2x",
+     "distance checks": 114,
+     "index MB": 0.07
+    },
+    {
+     "distribution": "clustered",
+     "places": 10000,
+     "grid µs p50": 128.1,
+     "grid µs p99": 572,
+     "scan µs p50": 612.1,
+     "speedup": "4.8x",
+     "distance checks": 722,
+     "index MB": 0.85
+    },
+    {
+     "distribution": "clustered",
+     "places": 100000,
+     "grid µs p50": 970.9,
+     "grid µs p99": 5385,
+     "scan µs p50": 7330.5,
+     "speedup": "7.6x",
+     "distance checks": 4478,
+     "index MB": 7.52
+    }
+   ]
+  },
+  {
+   "title": "cell size sensitivity (20,000 uniform)",
+   "rows": [
+    {
+     "cell size °": 0.0005,
+     "µs p50": 51.7
+    },
+    {
+     "cell size °": 0.002,
+     "µs p50": 9.2
+    },
+    {
+     "cell size °": 0.005,
+     "µs p50": 7.9
+    },
+    {
+     "cell size °": 0.01,
+     "µs p50": 10.4
+    },
+    {
+     "cell size °": 0.05,
+     "µs p50": 33.6
+    },
+    {
+     "cell size °": "automatic (0.005)",
+     "µs p50": 9
+    }
+   ]
+  },
+  {
+   "title": "updates",
+   "rows": [
+    {
+     "move a place ns": 628,
+     "rebuild 20,000 ms": 6.2
+    }
+   ]
+  }
+ ]
+}

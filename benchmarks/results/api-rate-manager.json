@@ -1,0 +1,86 @@
+{
+ "name": "api-rate-manager",
+ "environment": {
+  "node": "v24.16.0",
+  "v8": "13.6.233.17-node.49",
+  "os": "Windows_NT 10.0.26300",
+  "cpu": "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics",
+  "logicalCpus": 12,
+  "memoryGb": 15.3,
+  "date": "2026-12-25T15:39:47.947Z"
+ },
+ "sections": [
+  {
+   "title": "in process, 10,000 keys",
+   "rows": [
+    {
+     "algorithm": "gcra (selected)",
+     "ns per decision": 671,
+     "bytes per busy key": 245,
+     "admitted around a boundary (limit 100)": 100
+    },
+    {
+     "algorithm": "token bucket",
+     "ns per decision": 87,
+     "bytes per busy key": 102,
+     "admitted around a boundary (limit 100)": 100
+    },
+    {
+     "algorithm": "fixed window",
+     "ns per decision": 49,
+     "bytes per busy key": 86,
+     "admitted around a boundary (limit 100)": 200
+    },
+    {
+     "algorithm": "sliding counter",
+     "ns per decision": 72,
+     "bytes per busy key": 93,
+     "admitted around a boundary (limit 100)": 100
+    },
+    {
+     "algorithm": "sliding log",
+     "ns per decision": 93,
+     "bytes per busy key": 1214,
+     "admitted around a boundary (limit 100)": 100
+    }
+   ]
+  },
+  {
+   "title": "shared through Redis (container limited to 0.5 CPU, via Docker Desktop networking)",
+   "rows": [
+    {
+     "concurrency": 1,
+     "policies per request": 1,
+     "decisions/s": 634,
+     "ms p50": 1.434,
+     "ms p95": 2.338,
+     "ms p99": 4.07
+    },
+    {
+     "concurrency": 1,
+     "policies per request": 2,
+     "decisions/s": 664,
+     "ms p50": 1.408,
+     "ms p95": 2.068,
+     "ms p99": 3.229
+    },
+    {
+     "concurrency": 50,
+     "policies per request": 1,
+     "decisions/s": 9046,
+     "ms p50": 3.235,
+     "ms p95": 27.177,
+     "ms p99": 47.996
+    },
+    {
+     "concurrency": 50,
+     "policies per request": 2,
+     "decisions/s": 7812,
+     "ms p50": 3.707,
+     "ms p95": 42.399,
+     "ms p99": 48.598
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "name": "dup-check",
+ "environment": {
+  "node": "v24.16.0",
+  "v8": "13.6.233.17-node.49",
+  "os": "Windows_NT 10.0.26300",
+  "cpu": "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics",
+  "logicalCpus": 12,
+  "memoryGb": 15.3,
+  "date": "2026-12-25T15:07:42.006Z"
+ },
+ "sections": [
+  {
+   "title": "target false-positive rate 0.1%",
+   "rows": [
+    {
+     "keys": 10000,
+     "structure": "bloom, sized",
+     "retained MB": 0.05,
+     "false positive %": 0.1045,
+     "lookup absent ns": 400,
+     "lookup present ns": 569,
+     "build + insert ns": 1089
+    },
+    {
+     "keys": 10000,
+     "structure": "bloom, scalable",
+     "retained MB": 0.04,
+     "false positive %": 0.047,
+     "lookup absent ns": 354,
+     "lookup present ns": 518,
+     "build + insert ns": 1426
+    },
+    {
+     "keys": 10000,
+     "structure": "hash set",
+     "retained MB": 2.67,
+     "false positive %": 0,
+     "lookup absent ns": 11,
+     "lookup present ns": 11,
+     "build + insert ns": 389
+    },
+    {
+     "keys": 100000,
+     "structure": "bloom, sized",
+     "retained MB": 0.18,
+     "false positive %": 0.0915,
+     "lookup absent ns": 328,
+     "lookup present ns": 463,
+     "build + insert ns": 1287
+    },
+    {
+     "keys": 100000,
+     "structure": "bloom, scalable",
+     "retained MB": 0.4,
+     "false positive %": 0.082,
+     "lookup absent ns": 725,
+     "lookup present ns": 809,
+     "build + insert ns": 1522
+    },
+    {
+     "keys": 100000,
+     "structure": "hash set",
+     "retained MB": 26.08,
+     "false positive %": 0,
+     "lookup absent ns": 11,
+     "lookup present ns": 11,
+     "build + insert ns": 641
+    },
+    {
+     "keys": 1000000,
+     "structure": "bloom, sized",
+     "retained MB": 1.72,
+     "false positive %": 0.0945,
+     "lookup absent ns": 311,
+     "lookup present ns": 425,
+     "build + insert ns": 888
+    },
+    {
+     "keys": 1000000,
+     "structure": "bloom, scalable",
+     "retained MB": 3.74,
+     "false positive %": 0.094,
+     "lookup absent ns": 941,
+     "lookup present ns": 1368,
+     "build + insert ns": 1762
+    },
+    {
+     "keys": 1000000,
+     "structure": "hash set",
+     "retained MB": 255.7,
+     "false positive %": 0,
+     "lookup absent ns": 10,
+     "lookup present ns": 11,
+     "build + insert ns": 604
+    }
+   ]
+  }
+ ]
+}

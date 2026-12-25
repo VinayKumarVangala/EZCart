@@ -1,0 +1,138 @@
+{
+ "name": "cache-policy-analyzer",
+ "environment": {
+  "node": "v24.16.0",
+  "v8": "13.6.233.17-node.49",
+  "os": "Windows_NT 10.0.26300",
+  "cpu": "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics",
+  "logicalCpus": 12,
+  "memoryGb": 15.3,
+  "date": "2026-12-25T15:06:40.036Z"
+ },
+ "sections": [
+  {
+   "title": "hit rate, 100,000 requests, 10,000 keys, mean of 3 seeds",
+   "rows": [
+    {
+     "workload": "zipf",
+     "capacity": 100,
+     "fifo %": 22.5,
+     "lru %": 26.2,
+     "lfu %": 37.4,
+     "sieve %": 38.4,
+     "optimum %": 47.1
+    },
+    {
+     "workload": "zipf",
+     "capacity": 1000,
+     "fifo %": 51,
+     "lru %": 55.5,
+     "lfu %": 62.1,
+     "sieve %": 62.1,
+     "optimum %": 73.7
+    },
+    {
+     "workload": "recency",
+     "capacity": 100,
+     "fifo %": 18.7,
+     "lru %": 19.1,
+     "lfu %": 4.1,
+     "sieve %": 13.9,
+     "optimum %": 49.8
+    },
+    {
+     "workload": "recency",
+     "capacity": 1000,
+     "fifo %": 82.3,
+     "lru %": 85.1,
+     "lfu %": 12.3,
+     "sieve %": 73.5,
+     "optimum %": 90
+    },
+    {
+     "workload": "scan",
+     "capacity": 100,
+     "fifo %": 18,
+     "lru %": 20.8,
+     "lfu %": 29.9,
+     "sieve %": 30.6,
+     "optimum %": 37.7
+    },
+    {
+     "workload": "scan",
+     "capacity": 1000,
+     "fifo %": 38.4,
+     "lru %": 40.5,
+     "lfu %": 49.4,
+     "sieve %": 49.4,
+     "optimum %": 58.8
+    },
+    {
+     "workload": "shift",
+     "capacity": 100,
+     "fifo %": 22.5,
+     "lru %": 26.1,
+     "lfu %": 12,
+     "sieve %": 35.7,
+     "optimum %": 46.9
+    },
+    {
+     "workload": "shift",
+     "capacity": 1000,
+     "fifo %": 50.6,
+     "lru %": 54.9,
+     "lfu %": 34.7,
+     "sieve %": 50.6,
+     "optimum %": 70.8
+    },
+    {
+     "workload": "loop",
+     "capacity": 100,
+     "fifo %": 0,
+     "lru %": 0,
+     "lfu %": 0,
+     "sieve %": 0,
+     "optimum %": 0.9
+    },
+    {
+     "workload": "loop",
+     "capacity": 1000,
+     "fifo %": 0,
+     "lru %": 0,
+     "lfu %": 0,
+     "sieve %": 0,
+     "optimum %": 9
+    }
+   ]
+  },
+  {
+   "title": "cost (zipf, 50,000 keys)",
+   "rows": [
+    {
+     "policy": "fifo",
+     "ns per access": 138,
+     "M accesses/s": 7.3,
+     "bytes per entry": 123
+    },
+    {
+     "policy": "lru",
+     "ns per access": 166,
+     "M accesses/s": 6,
+     "bytes per entry": 123
+    },
+    {
+     "policy": "lfu",
+     "ns per access": 639,
+     "M accesses/s": 1.6,
+     "bytes per entry": 133
+    },
+    {
+     "policy": "sieve",
+     "ns per access": 92,
+     "M accesses/s": 10.8,
+     "bytes per entry": 131
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "name": "api-load",
+ "environment": {
+  "node": "v24.16.0",
+  "v8": "13.6.233.17-node.49",
+  "os": "Windows_NT 10.0.26300",
+  "cpu": "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics",
+  "logicalCpus": 12,
+  "memoryGb": 15.3,
+  "date": "2026-12-25T15:40:31.022Z"
+ },
+ "sections": [
+  {
+   "title": "16 concurrent clients, 8s per case",
+   "rows": [
+    {
+     "case": "search, repeated queries",
+     "requests/s": 444,
+     "ms p50": 35.5,
+     "ms p95": 48.9,
+     "ms p99": 60.2,
+     "errors": "{}"
+    },
+    {
+     "case": "search, distinct queries",
+     "requests/s": 115,
+     "ms p50": 129.7,
+     "ms p95": 204.3,
+     "ms p99": 293.1,
+     "errors": "{}"
+    },
+    {
+     "case": "suggest",
+     "requests/s": 591,
+     "ms p50": 24.8,
+     "ms p95": 41.9,
+     "ms p99": 62.5,
+     "errors": "{}"
+    },
+    {
+     "case": "home",
+     "requests/s": 534,
+     "ms p50": 28.9,
+     "ms p95": 38.6,
+     "ms p99": 51.6,
+     "errors": "{}"
+    }
+   ]
+  }
+ ]
+}
