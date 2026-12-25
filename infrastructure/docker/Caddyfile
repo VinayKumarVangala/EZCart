@@ -1,0 +1,39 @@
+# Single public entry point. Caddy discards client-supplied X-Forwarded-For values and writes the
+# address it saw, which per-address rate limits depend on. Next.js rewrites do not do this.
+{
+	admin off
+	persist_config off
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 15s
+		}
+	}
+}
+
+# ":3000" serves plain HTTP. Set EDGE_ADDRESS to a domain name for automatic HTTPS.
+{$EDGE_ADDRESS::3000} {
+	request_body {
+		max_size 300KB
+	}
+	handle_path /api/* {
+		rewrite * /v1{uri}
+		reverse_proxy {
+			dynamic a api 4000 {
+				refresh 5s
+			}
+			lb_policy least_conn
+			# Must exceed dial_timeout, or a stopped replica is never retried on another.
+			lb_try_duration 3s
+			fail_duration 10s
+			transport http {
+				dial_timeout 500ms
+				response_header_timeout 15s
+			}
+		}
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+	header -Server
+}
