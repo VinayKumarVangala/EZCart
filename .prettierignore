@@ -1,0 +1,9 @@
+dist
+.next
+node_modules
+package-lock.json
+AGENTS.md
+infrastructure/database/seed
+benchmarks/results
+backups
+*.md
