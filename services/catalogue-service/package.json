@@ -1,0 +1,14 @@
+{
+  "name": "@ezcart/catalogue-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@ezcart/shared": "0.1.0",
+    "@ezcart/contracts": "0.1.0",
+    "@ezcart/dup-check": "0.1.0",
+    "@ezcart/nearest-place-finder": "0.1.0"
+  }
+}
