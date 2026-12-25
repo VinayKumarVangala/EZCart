@@ -1,0 +1,18 @@
+{
+  "name": "@ezcart/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@ezcart/contracts": "0.1.0",
+    "pg": "^8.23.1",
+    "ioredis": "^6.2.0",
+    "amqplib": "^2.4.5",
+    "pino": "^10.4.0",
+    "@prometheus-io/client": "^0.16.1",
+    "zod": "^4.6.7",
+    "@opentelemetry/api": "^1.10.0"
+  }
+}
