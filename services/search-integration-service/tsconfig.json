@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../../packages/shared"
+    },
+    {
+      "path": "../../packages/contracts"
+    },
+    {
+      "path": "../../packages/search-smart-adapter"
+    },
+    {
+      "path": "../../packages/cache-policy-analyzer"
+    },
+    {
+      "path": "../../services/catalogue-service"
+    },
+    {
+      "path": "../../services/promotion-service"
+    }
+  ]
+}
