@@ -2,6 +2,8 @@
 
 Shop from stores near you. Customers search and order from nearby stores, merchants manage catalogues and promotions, partners deliver, and administrators run the platform.
 
+**Live demo:** https://ezcart-7z0n.onrender.com (free hosting: the first visit after a quiet spell takes about 40 seconds)
+
 ## Run it
 
 Needs Node.js 24, Docker with about 4 GB of free disk, and the [SearchSmart](docs/SEARCHSMART.md) repository beside this one.
